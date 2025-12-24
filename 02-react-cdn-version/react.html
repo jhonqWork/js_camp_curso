@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DevJobs - Portal Búsqueda</title>
+        <meta charset="UTF-8">
+        <meta name="description" description="Encuentra las mejores ofertas de trabajo para desarrolladores en DevJobs.">
+        <link rel="stylesheet" href="styles.css">
+        <script type="module" src="index.js"></script>
+    </head>
+    <body>
+        <!--Aqui React renderizará nuestra aplicación-->
+        <div id="root"></div>
+
+        <!-- 1. Cargar React y ReactDOM desde CDN-->
+        <script type="module">
+            import React from 'https://esm.sh/react?dev'
+            import ReactDOM from 'https://esm.sh/react-dom/client?dev'
+
+            window.React = React
+            window.ReactDOM = ReactDOM
+        </script>
+         <!-- 2. ¡NOVEDAD! Cargar Babel para transformar JSX -->
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+        <!-- 3. Nuestro código React CON JSX -->
+        <script type="text/babel">
+            // Nuestro primer componente
+            function JobCard({data, titulo, empresa, ubicacion, descripcion}){
+                const [isApplied, setIsApplied] = React.useState(false)
+
+
+                const handleClick = () => {
+                    setIsApplied(!isApplied)
+                }
+                return(
+                    <article 
+                        className="job-listing-card"
+                        data-modalidad={data?.modalidad}
+                        data-nivel={data?.nivel}
+                        data-technology={data?.technology}
+                    >
+                        <div>
+                            <h3>{titulo}</h3>
+                            <small>{empresa} | {ubicacion}</small>
+                            <p>{descripcion}</p>
+                        </div>
+                        <button 
+                            className={isApplied ? 'button-apply-job is-applied' : 'button-apply-job'}
+                            onClick={handleClick}
+                            disabled={isApplied}
+                            
+                        >
+                        {isApplied ? '¡Aplicado!' : 'Aplicar'}
+                        </button>
+                    </article>
+                )
+            }
+
+            function App(){
+                // Array de empleos
+                const empleos = [
+                    {
+                        id: 1,
+                        titulo: 'Desarrollador Frontend',
+                        empresa: 'Tech Solutions Inc.',
+                        ubicacion: 'Remoto',
+                        descripcion: 'Buscamos un desarrollador frontend con experiencia en React.',
+                    },
+                    {
+                        id: 2,
+                        titulo: 'Ingeniero Backend',
+                        empresa: 'Data Systems',
+                        ubicacion: 'Madrid',
+                        descripcion: 'Experiencia con Node.js y bases de datos.',
+                    },
+                    {
+                        id: 3,
+                        titulo: 'Full Stack Developer',
+                        empresa: 'StartupCo',
+                        ubicacion: 'Barcelona',
+                        descripcion: 'Desarrollo completo de aplicaciones web.',
+                    }
+                ]
+                return (
+                    <section>
+                        <h1>Empleos disponibles</h1>
+                        <h2>Empleos disponibles: {empleos.length}</h2>
+                        <div className="jobs-listings">
+                            <JobCard 
+                                data={{modalidad:"remoto", nivel:"junior", technology:"react"}}
+                                titulo={empleos[0].titulo}
+                                empresa={empleos[0].empresa}
+                                ubicacion={empleos[0].ubicacion}
+                                descripcion={empleos[0].descripcion}                
+                            />
+                            <JobCard 
+                                titulo={empleos[1].titulo}
+                                empresa={empleos[1].empresa}
+                                ubicacion={empleos[1].ubicacion}
+                                descripcion={empleos[1].descripcion}                
+                            />
+                            <JobCard 
+                                titulo={empleos[2].titulo}
+                                empresa={empleos[2].empresa}
+                                ubicacion={empleos[2].ubicacion}
+                                descripcion={empleos[2].descripcion}                
+                            />
+                        </div>
+                    </section>
+                )
+            }
+
+            //Renderizar el componente
+            const rootEl = document.querySelector('#root')
+            const root = ReactDOM.createRoot(rootEl)
+            root.render(<App />)
+        </script>
+
+        <!-- <script type="module">
+            import React from 'https://esm.sh/react?dev'
+            import ReactDOM from 'https://esm.sh/react-dom/client?dev'
+
+            //Crear un elemento h1 con React.createElement
+            const titulo = React.createElement(
+                'h1', // Tipo de elemento
+                {style: { color: '#09f'}}, // Props (atributos)
+                '¡Hola React!' // Contenido Children
+            )
+
+            //Renderizar en el DOM
+            const rootEl = document.querySelector('#root')
+            const root = ReactDOM.createRoot(rootEl)
+            root.render(titulo)
+
+            const tarjetaEmpleo = React.createElement(
+                'article',
+                {className:'job-listing-card'},
+                React.createElement('h3', null, 'Desarrollador Frontend'),
+                React.createElement('small', null, 'TeachCorp'),
+                React.createElement('p', null, 'Buscamos desarrollador con experiencia en React'),
+                React.createElement('nutton', {className: 'button-apply-job'}, 'Aplicar')
+            )
+
+            root.render(tarjetaEmpleo)
+
+
+        </script> -->
+    </body>
+</html>

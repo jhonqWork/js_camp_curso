@@ -1,0 +1,119 @@
+.contactSearchForm{
+  max-width: 60rem;
+  width: 100%;
+}
+
+.contactSearchForm .divContElements {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  background-color: var(--input-bg);
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px var(--shadow);
+  padding: 1.5rem 1.5rem;
+  gap: 1.2rem;
+}
+
+.contactSearchForm .divContElements > div:nth-child(1) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.contactSearchForm .divContElements > div:nth-child(2) {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 0.5rem;
+  div {
+    text-align: start;
+  };
+  input{
+    margin-top: 1rem;
+  }
+}
+
+.contactSearchForm .divContElements > div:nth-child(3) {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  label {
+    flex: 1;
+    align-self: start;
+    
+  }
+}
+
+
+.contactSearchForm textarea {
+  width: 100%;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--text-muted);
+  border-color: var(--text-muted);
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.contactSearchForm label{
+  color: var(--text-primary);
+  padding: 0.25rem 0rem;
+  font-weight: 600;
+}
+
+.contactSearchForm textarea[type="text"]::placeholder {
+  color: var(--text-muted);
+}
+
+.notFocus{
+    border: none;
+    outline: none;
+}
+
+.isFocus{
+    outline: 2px solid #1173d4;
+    outline-offset: 2px;
+}
+
+.divBtnClear{
+    flex: 1;
+    display: flex;
+    justify-content: end;
+}
+
+.clearBtn{
+  width: 150px;
+  background-color: brown;
+
+  &:hover, /*pseudo-class means the mouse is over*/
+  &:focus {
+    background-color: #ed7777;
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+}
+
+.contactSearchForm .divBtnSubmit {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: end;
+}
+
+
+.contactSearchForm input {
+  flex: 1;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--text-muted);
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  font-size: 1rem;
+  font-family: inherit;
+}

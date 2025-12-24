@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DevJobs - Portal Búsqueda</title>
+        <meta charset="UTF-8">
+        <meta name="description" description="Encuentra las mejores ofertas de trabajo para desarrolladores en DevJobs.">
+        <link rel="stylesheet" href="styles.css">
+        <script type="module" src="index.js"></script>
+    </head>
+    <body>
+        <!--Aqui React renderizará nuestra aplicación-->
+        <div id="root"></div>
+        
+        <!-- 1. Cargar React y ReactDOM desde CDN-->
+        <script type="module">
+            import React from 'https://esm.sh/react?dev'
+            import ReactDOM from 'https://esm.sh/react-dom/client?dev'
+
+            window.React = React
+            window.ReactDOM = ReactDOM
+        </script>
+         <!-- 2. ¡NOVEDAD! Cargar Babel para transformar JSX -->
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+        <!-- 3. Nuestro código React CON JSX -->
+        <script type="text/babel">
+            const empleos = [
+                {titulo: 'Frontend Developer', empresa: 'TechCorp', ubicacion: 'Madrid' },
+                { titulo: 'Backend Developer', empresa: 'CodeLabs', ubicacion: 'Barcelona' },
+                { titulo: 'Full Stack Developer', empresa: 'DevStudio', ubicacion: 'Valencia'}
+            ]
+
+            const app = (
+                <div>
+                    <h1>DevJovs - Ofertas de empleo</h1>
+                    <p>Hay {empleos.length} ofertas disponibles</p>
+                    <article className="job-listing-card">
+                        <h3>{empleos[0].titulo}</h3>
+                        <small>
+                            {empleos[0].empresa} | {empleos[0].ubicacion}
+                        </small>
+                        <button className="button-apply-job">Aplicar</button>
+                    </article>
+                </div>
+            )
+
+            
+
+            const rootEl = document.querySelector('#root')
+            const root = ReactDOM.createRoot(rootEl)
+            root.render(app)
+        </script>
+
+        <!-- <script type="module">
+            import React from 'https://esm.sh/react?dev'
+            import ReactDOM from 'https://esm.sh/react-dom/client?dev'
+
+            //Crear un elemento h1 con React.createElement
+            const titulo = React.createElement(
+                'h1', // Tipo de elemento
+                {style: { color: '#09f'}}, // Props (atributos)
+                '¡Hola React!' // Contenido Children
+            )
+
+            //Renderizar en el DOM
+            const rootEl = document.querySelector('#root')
+            const root = ReactDOM.createRoot(rootEl)
+            root.render(titulo)
+
+            const tarjetaEmpleo = React.createElement(
+                'article',
+                {className:'job-listing-card'},
+                React.createElement('h3', null, 'Desarrollador Frontend'),
+                React.createElement('small', null, 'TeachCorp'),
+                React.createElement('p', null, 'Buscamos desarrollador con experiencia en React'),
+                React.createElement('nutton', {className: 'button-apply-job'}, 'Aplicar')
+            )
+
+            root.render(tarjetaEmpleo)
+
+
+        </script> -->
+    </body>
+</html>

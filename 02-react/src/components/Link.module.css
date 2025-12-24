@@ -1,0 +1,5 @@
+.isActive {
+    color: rgb(32, 203, 255);
+    /*text-decoration: underline;*/
+    font-weight: 700;
+}
